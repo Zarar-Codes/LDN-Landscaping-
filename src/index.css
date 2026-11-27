@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --color-canvas: #F7F6F2;
+  --color-surface: #ECEAE3;
+  --color-ink: #181C1A;
+  --color-ink-muted: #525B55;
+  --color-charcoal: #131715;
+  --color-charcoal-elevated: #1B211E;
+  --color-forest: #1F4A37;
+  --color-forest-hover: #163628;
+  --color-brass: #9C7C4E;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #F7F6F2;
+    color: #181C1A;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Accessible keyboard focus indicators */
+  :focus-visible {
+    outline: 2px solid #1F4A37;
+    outline-offset: 2px;
+  }
+}
+
+/* Mobile paint optimization for below-the-fold sections without layout shift */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 720px;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
